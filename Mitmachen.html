@@ -74,8 +74,9 @@ address{font-style:normal}
 address p{margin-bottom:.4rem}
 footer{border-top:var(--b);background:var(--ink);color:var(--paper);padding:2rem 1.5rem}
 footer .in{max-width:1200px;margin:0 auto;text-align:center}
-.links{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;margin-bottom:1.2rem}
-.links a,.links button{font:inherit;color:var(--paper);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:0 .25rem}
+.links{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 2rem;margin-bottom:1.2rem}
+.links li{display:flex;align-items:center}
+.links a,.links button{display:inline-flex;align-items:center;font:inherit;color:var(--paper);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:0 .25rem}
 footer :focus-visible{outline-color:var(--paper)}
 .copy{font-size:.95rem;margin:0 auto}
 .ws-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.25rem}
@@ -129,7 +130,9 @@ dialog p{margin:0 auto 1.25rem}
 .opt input{width:24px;height:24px;margin-top:.1rem;accent-color:#000;flex:none}
 @media (max-width:768px){
 body{font-size:1.05rem}
-.hero{grid-template-columns:1fr;min-height:360px}
+.bar{padding:.6rem 1rem;gap:.75rem}
+.nav-links{gap:.75rem}
+.hero{grid-template-columns:1fr;min-height:calc(100svh - 71px)}
 .hero>img{min-height:0}
 .hero>img+img{display:none}
 .brand img{height:44px}
@@ -191,8 +194,8 @@ main{padding:2.5rem 1.25rem}
       <h2 id="standort">Standort</h2>
       <div class="map" id="map" role="region" aria-label="Karte"></div>
       <address>
-        <p><strong>Adresse:</strong> Königsdorfer Str. 35, 82515 Wolfratshausen</p>
-        <p><strong>Anreise:</strong> Mit der S7 nach Wolfratshausen, dann ein kurzer Fußweg.</p>
+        <p><strong>Adresse:</strong> Loisach-Ufer 8, 82515 Wolfratshausen</p>
+        <p><strong>Anreise:</strong> Mit der S7 nach Wolfratshausen, dann ein kurzer Fußweg von 10 Minuten.</p>
       </address>
     </section>
 <dialog id="wsdlg" aria-labelledby="ws-title">
@@ -207,10 +210,6 @@ main{padding:2.5rem 1.25rem}
       <label class="rad"><input type="radio" name="ws-mem" value="klecks"><span id="lbl-klecks"></span></label>
       <label class="rad"><input type="radio" name="ws-mem" value="klecksx"><span id="lbl-klecksx"></span></label>
     </fieldset>
-    <div id="ws-comp" hidden>
-      <label class="rad"><input type="checkbox" id="ws-comp-on"><span id="ws-comp-lbl"></span></label>
-      <div id="ws-comp-box" hidden><label for="ws-comp-name">Name der Begleitperson</label><input type="text" id="ws-comp-name"></div>
-    </div>
     <label for="ws-phone">Telefonnummer für Rückfragen (freiwillig)</label>
     <input type="tel" id="ws-phone" autocomplete="tel">
     <label for="ws-msg">Nachricht (freiwillig)</label>
@@ -272,8 +271,8 @@ main{padding:2.5rem 1.25rem}
   var mapBox=document.getElementById('map');
   function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&Date.now()-v.ts<MAXAGE)return v}catch(e){}return null}
   function save(x){try{localStorage.setItem(KEY,JSON.stringify({external:!!x,ts:Date.now()}))}catch(e){}}
-  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Königsdorfer Str. 35, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?q=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen&output=embed';mapBox.appendChild(f)}
-  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von Google Maps geladen. Dabei werden Daten wie deine IP Adresse an Google übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.google.com/maps/search/?api=1&query=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen">Auf Google Maps öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
+  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Loisach-Ufer 8, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?q=Loisach-Ufer+8%2C+82515+Wolfratshausen&output=embed';mapBox.appendChild(f)}
+  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von Google Maps geladen. Dabei werden Daten wie deine IP Adresse an Google übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.google.com/maps/search/?api=1&query=Loisach-Ufer+8%2C+82515+Wolfratshausen">Auf Google Maps öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
   function choose(x){save(x);ext.checked=!!x;banner.hidden=true;if(x){loadMap()}else if(!mapBox.querySelector('iframe')){mapPlaceholder()}}
   function openBanner(){var v=read();ext.checked=!!(v&&v.external);banner.hidden=false;document.getElementById('cc-title').focus()}
   document.getElementById('cc-all').addEventListener('click',function(){choose(true)});
@@ -302,7 +301,45 @@ main{padding:2.5rem 1.25rem}
   function eur(n){return n===0?'Kostenlos':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'})}
   function pct(t){return t==='klecks'?cfg.klecks:t==='klecksx'?cfg.klecksx:0}
   function price(w,t){return Math.round(w.price*(100-pct(t)))/100}
-  function dstr(w){return w.date?new Date(w.date+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):(w.dateNote||'Termin folgt')}
+  function wend(d){return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}
+  function dstr(w){
+    if(!w.date)return 'Termin folgt';
+    var a=new Date(w.date+'T12:00:00'),b=new Date(a);b.setDate(b.getDate()+(w.days||1)-1);
+    var r=w.days>1?wend(a)+' – '+wend(b)+' '+a.getFullYear():a.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    if(w.skip&&w.skip.length){
+      var skip=[],d2;
+      for(var k=0;k<w.skip.length;k++){
+        d2=new Date(w.skip[k]+'T12:00:00');
+        if(d2>=a&&d2<=b)skip.push(d2.toLocaleDateString('de-DE',{weekday:'short'}));
+      }
+      if(skip.length)r+=' (ohne '+skip.join(', ')+')';
+    }
+    return r;
+  }
+  function wdays(w){
+    var out=[],a=new Date(w.date+'T12:00:00'),b=new Date(a);b.setDate(b.getDate()+(w.days||1)-1);
+    for(var d=new Date(a);d<=b;d.setDate(d.getDate()+1)){
+      var iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+      if(!(w.skip&&w.skip.indexOf(iso)>=0))out.push(new Date(d));
+    }
+    return out;
+  }
+  function ics(w){
+    var days=wdays(w),pad2=function(n){return (n<10?'0':'')+n};
+    var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
+    var out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KlecksX//Workshop//DE','CALSCALE:GREGORIAN'];
+    for(var i=0;i<days.length;i++){
+      var d=days[i],base=''+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate());
+      out=out.concat(['BEGIN:VEVENT','UID:'+base+'-'+w.id+'@klecksx.de','DTSTAMP:'+stamp,
+        'DTSTART:'+base+'T'+w.start.replace(':','')+'00','DTEND:'+base+'T'+w.end.replace(':','')+'00',
+        'SUMMARY:'+w.title+(days.length>1?' (Tag '+(i+1)+'/'+days.length+')':''),'END:VEVENT']);
+    }
+    out.push('END:VCALENDAR');
+    var blob=new Blob([out.join('\r\n')],{type:'text/calendar'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='klecksx-'+w.id+'.ics';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},5000);
+  }
   function tstr(w){return (w.days>1?'täglich ':'')+w.start+(w.end?' bis '+w.end:'')+' Uhr'}
   function pad(n){return n<10?'0'+n:''+n}
   function msg(t){list.textContent='';list.appendChild(el('p',null,t))}
@@ -313,7 +350,9 @@ main{padding:2.5rem 1.25rem}
       var dt=new Date(w.date+'T12:00:00');
       b.appendChild(el('span','d',String(dt.getDate())));
       b.appendChild(el('span','m',dt.toLocaleDateString('de-DE',{month:'long',year:'numeric'})));
-      b.appendChild(el('span','t',dt.toLocaleDateString('de-DE',{weekday:'long'})+', '+tstr(w)));
+      var wd=dt.toLocaleDateString('de-DE',{weekday:'short'});
+      if(w.days>1){var de=new Date(dt);de.setDate(de.getDate()+w.days-1);wd=wd+'–'+de.toLocaleDateString('de-DE',{weekday:'short'})}
+      b.appendChild(el('span','t',wd+', '+w.start+'–'+w.end+' Uhr'));
     }else{
       b.appendChild(el('span','d','?'));
       b.appendChild(el('span','m','Termin folgt'));
@@ -326,12 +365,12 @@ main{padding:2.5rem 1.25rem}
     c.appendChild(badge(w));
     var main=el('div','ws-main');
     main.appendChild(el('h3',null,w.title));
+    main.appendChild(el('p',null,dstr(w)+', '+tstr(w)));
     if(w.duration)main.appendChild(el('p',null,'Dauer: '+w.duration));
     if(w.minAge)main.appendChild(el('p',null,w.maxAge?'Für '+w.minAge+' bis '+w.maxAge+' Jahre':'Ab '+w.minAge+' Jahren'));
     if(w.description)main.appendChild(el('p',null,w.description));
     if(w.note)main.appendChild(el('p',null,w.note));
     main.appendChild(el('p',null,w.free==null?'Gruppengröße: '+(w.minParticipants?w.minParticipants+' bis ':'bis ')+w.capacity+' Teilnehmende':(w.free>0?'Noch '+w.free+' von '+w.capacity+' Plätzen frei':'Ausgebucht')));
-    if(w.dateNote)main.appendChild(el('p','note',w.dateNote));
     if(w.priceNote)main.appendChild(el('p',null,w.priceNote));
     if(w.extra)main.appendChild(el('p',null,w.extra));
     if(w.material)main.appendChild(el('p',null,'Dazu kommen '+eur(w.material)+' Material, davon ausgenommen vom Rabatt.'));
@@ -341,17 +380,28 @@ main{padding:2.5rem 1.25rem}
     row(ul,'Normalpreis',eur(w.price));
     row(ul,'Klecks Mitglied (−'+cfg.klecks+' %)',eur(price(w,'klecks')));
     row(ul,'KlecksX Mitglied (−'+cfg.klecksx+' %)',eur(price(w,'klecksx')));
-    if(w.companion)row(ul,w.companion.label,eur(w.companion.price));
     side.appendChild(ul);
-    var open=w.free==null||w.free>0;
-    var b=el('button','btn',open?'Anmelden':'Ausgebucht');b.type='button';
-    if(open){b.addEventListener('click',function(){openDlg(w)})}else{b.disabled=true}
-    side.appendChild(b);
+    var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false" style="width:.9em;height:.9em;margin-left:.3rem"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (öffnet in neuem Tab)</span>';
+    if(w.ferienpass&&w.bookingUrl){
+      var a=document.createElement('a');a.className='btn';a.href=w.bookingUrl;a.target='_blank';a.rel='noopener';
+      a.innerHTML='Ferienpass'+arrow;
+      side.appendChild(a);
+      side.appendChild(el('p',null,'Buchung läuft über den Ferienpass.'));
+    }else{
+      var open=w.free==null||w.free>0;
+      var b=el('button','btn',open?'Anmelden':'Ausgebucht');b.type='button';
+      if(open){b.addEventListener('click',function(){openDlg(w)})}else{b.disabled=true}
+      side.appendChild(b);
+    }
+    if(w.date){
+      var k=el('button','btn alt','Termin merken (.ics)');k.type='button';
+      k.addEventListener('click',function(){ics(w)});
+      side.appendChild(k);
+    }
     c.appendChild(side);
     return c;
   }
   function mem(){return form.querySelector('input[name=ws-mem]:checked').value}
-  function compOn(){return !!(cur&&cur.companion&&$('ws-comp-on').checked)}
   function parts(){return $('ws-parts').querySelectorAll('.part')}
   function partCount(){return parts().length}
   function ageOf(p){
@@ -362,11 +412,10 @@ main{padding:2.5rem 1.25rem}
     if(m<0||(m===0&&ref.getDate()<b.getDate()))a--;
     return a;
   }
-  function total(t){return price(cur,t)*partCount()+(compOn()?cur.companion.price:0)}
+  function total(t){return price(cur,t)*partCount()}
   function upd(){
     if(!cur)return;
     $('ws-price').textContent=eur(total(mem()))+(cur.material?' plus '+eur(cur.material)+' Material':'')+(partCount()>1?' ('+partCount()+' Personen)':'');
-    $('ws-comp-box').hidden=!compOn();$('ws-comp-name').required=compOn();
     $('ws-add').disabled=cur.capacity&&partCount()>=cur.capacity;
   }
   function addPart(n){
@@ -395,11 +444,8 @@ main{padding:2.5rem 1.25rem}
     $('ws-note').textContent='Die Mitgliedschaft wird beim Workshop geprüft.'+(w.date?'':' Das genaue Datum bekommst du per Mail.');
     $('lbl-klecks').textContent='Klecks Mitglied (Schule der Phantasie), '+cfg.klecks+' % Rabatt';
     $('lbl-klecksx').textContent='KlecksX Mitglied, '+cfg.klecksx+' % Rabatt';
-    $('ws-comp').hidden=!w.companion;
-    if(w.companion)$('ws-comp-lbl').textContent='Ich bringe eine Begleitperson mit ('+w.companion.label+', '+eur(w.companion.price)+')';
     upd();dlg.showModal();
   }
-  $('ws-comp-on').addEventListener('change',upd);
   $('ws-add').addEventListener('click',function(){addPart(partCount()+1);upd()});
   var radios=form.querySelectorAll('input[name=ws-mem]');
   for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',upd);
@@ -417,7 +463,6 @@ main{padding:2.5rem 1.25rem}
       lines.push('Teilnehmende Person'+(ps.length>1?' '+(k+1):'')+': '+p.querySelector('input[type=text]').value.trim()+' (Geburtsdatum: '+p.querySelector('input[type=date]').value+(a!=null?', Alter beim Workshop: '+a+' Jahre':'')+')');
     }
     lines.push('Mitgliedschaft: '+names[t]);
-    if(compOn())lines.push('Begleitperson: '+$('ws-comp-name').value.trim()+' ('+eur(cur.companion.price)+')');
     lines.push('Preis gesamt: '+eur(total(t))+(cur.material?' plus '+eur(cur.material)+' Material':''));
     if($('ws-phone').value.trim())lines.push('Telefon: '+$('ws-phone').value.trim());
     if($('ws-msg').value.trim())lines.push('','Nachricht: '+$('ws-msg').value.trim());
