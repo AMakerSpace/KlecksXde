@@ -55,14 +55,15 @@
           ]
         }
       ],
-      "dateNote": "Termine folgen, wir kündigen sie auf Instagram an",
+      "dateNote": "Platzhaltertermin in den bayerischen Ferien – der finale Termin wird rechtzeitig bekannt gegeben.",
       "start": "14:00",
       "end": "18:00",
       "minAge": 11,
       "maxAge": 14,
       "minParticipants": 6,
       "capacity": 8,
-      "material": 0
+      "material": 0,
+      "date": "2027-01-04"
     },
     {
       "id": "website",
@@ -84,14 +85,15 @@
           ]
         }
       ],
-      "dateNote": "Termine folgen, wir kündigen sie auf Instagram an",
+      "dateNote": "Platzhaltertermin in den bayerischen Ferien – der finale Termin wird rechtzeitig bekannt gegeben.",
       "start": "14:00",
       "end": "18:00",
       "minAge": 11,
       "maxAge": 14,
       "minParticipants": 6,
       "capacity": 8,
-      "material": 0
+      "material": 0,
+      "date": "2027-01-02"
     },
     {
       "id": "magazin",
@@ -129,14 +131,15 @@
           ]
         }
       ],
-      "dateNote": "Termine folgen, wir kündigen sie auf Instagram an",
+      "dateNote": "Platzhaltertermin in den bayerischen Ferien – der finale Termin wird rechtzeitig bekannt gegeben.",
       "start": "14:00",
       "end": "18:00",
       "minAge": 11,
       "maxAge": 14,
       "minParticipants": 6,
       "capacity": 8,
-      "material": 0
+      "material": 0,
+      "date": "2027-03-29"
     }
   ]
 }

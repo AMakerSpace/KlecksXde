@@ -78,19 +78,30 @@ footer .in{max-width:1200px;margin:0 auto;text-align:center}
 .links a,.links button{font:inherit;color:var(--paper);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:0 .25rem}
 footer :focus-visible{outline-color:var(--paper)}
 .copy{font-size:.95rem;margin:0 auto}
-.ws-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem;margin-top:1.25rem}
-.ws{border:var(--b);padding:1.25rem;background:var(--paper);display:flex;flex-direction:column;gap:.5rem}
+.ws-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.25rem}
+.ws{border:var(--b);padding:1.25rem;background:var(--paper);display:flex;flex-direction:row;align-items:flex-start;gap:1.75rem}
+.ws-date{flex:none;width:150px;border:var(--b);background:var(--grey);padding:.8rem;text-align:center;font-family:var(--font-head)}
+.ws-date .d{font-size:2.6rem;line-height:1.1;display:block}
+.ws-date .m{font-size:1.4rem;display:block}
+.ws-date .t{font-size:1.2rem;color:#555;display:block;margin-top:.3rem}
+.ws-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.ws-side{flex:none;width:230px;display:flex;flex-direction:column;gap:.5rem}
+.ws-side .btn{align-self:stretch}
 .ws h3{font-family:var(--font-head);font-weight:400;font-size:2rem;line-height:1.1}
 .ws p{margin:0;font-size:1rem}
 .ws .btn{margin-top:auto;align-self:flex-start}
 .ws .btn[disabled]{background:var(--grey);color:#555;border-color:#555;box-shadow:none;cursor:not-allowed}
+@media (max-width:860px){.ws{flex-direction:column}.ws-date{width:100%}.ws-side{width:100%}}
+#ws-parts .part{border:2px solid var(--ink);padding:.75rem 1rem .25rem;margin:.5rem 0}
+#ws-parts .part legend,#ws-parts .part .pt{font-weight:600}
+#ws-add{margin-top:.5rem}
 .prices{list-style:none;margin:.4rem 0;border-top:2px solid var(--ink)}
 .prices li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:2px solid var(--ink);font-size:1rem}
 .prices strong{white-space:nowrap}
 #wsdlg{width:min(94%,580px);max-height:92vh;overflow:auto;text-align:left}
 #wsdlg h2{font-size:2.2rem}
 #wsdlg label,#wsdlg legend{display:block;font-weight:600;margin:.9rem 0 .25rem}
-#wsdlg input[type=text],#wsdlg input[type=number],#wsdlg input[type=tel],#wsdlg textarea{width:100%;font:inherit;padding:.5rem .7rem;min-height:44px;border:var(--b);background:var(--paper);color:var(--ink)}
+#wsdlg input[type=text],#wsdlg input[type=number],#wsdlg input[type=tel],#wsdlg input[type=date],#wsdlg textarea{width:100%;font:inherit;padding:.5rem .7rem;min-height:44px;border:var(--b);background:var(--paper);color:var(--ink)}
 #wsdlg fieldset{border:0;margin-top:.5rem}
 #wsdlg .rad{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.35rem 0}
 #wsdlg .rad input{width:24px;height:24px;accent-color:#000;flex:none;margin-top:.1rem}
@@ -188,10 +199,8 @@ main{padding:2.5rem 1.25rem}
   <h2 id="ws-title">Anmeldung</h2>
   <p id="ws-sub"></p>
   <form id="ws-form">
-    <label for="ws-name">Name der teilnehmenden Person</label>
-    <input type="text" id="ws-name" autocomplete="name" required>
-    <label for="ws-age">Alter</label>
-    <input type="number" id="ws-age" min="3" max="99" inputmode="numeric" required>
+    <div id="ws-parts"></div>
+    <button type="button" class="btn alt" id="ws-add">Weitere Person anmelden</button>
     <fieldset>
       <legend>Mitgliedschaft</legend>
       <label class="rad"><input type="radio" name="ws-mem" value="none" checked><span>Keine Mitgliedschaft</span></label>
@@ -243,7 +252,7 @@ main{padding:2.5rem 1.25rem}
 </footer>
 <div id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" aria-describedby="cc-text" hidden>
   <h2 id="cc-title" tabindex="-1">Cookies und externe Inhalte</h2>
-  <p id="cc-text">Wir setzen keine Tracking oder Werbe Cookies ein. Mit deiner Zustimmung laden wir aber die Karte von OpenStreetMap nach. Dabei wird deine IP Adresse an OpenStreetMap übertragen. Zur <a href="https://phantas.de/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
+  <p id="cc-text">Wir setzen keine Tracking oder Werbe Cookies ein. Mit deiner Zustimmung laden wir aber die Karte von Google Maps nach. Dabei werden Daten wie deine IP Adresse an Google übertragen. Zur <a href="https://phantas.de/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
   <div class="cc-actions">
     <button type="button" class="btn alt" id="cc-necessary">Nur notwendige</button>
     <button type="button" class="btn" id="cc-all">Alle akzeptieren</button>
@@ -251,10 +260,11 @@ main{padding:2.5rem 1.25rem}
   <details>
     <summary>Einstellungen anpassen</summary>
     <label class="opt"><input type="checkbox" checked disabled><span><strong>Notwendig:</strong> speichert nur deine Cookie Auswahl in diesem Browser. Immer aktiv.</span></label>
-    <label class="opt"><input type="checkbox" id="cc-ext"><span><strong>Externe Inhalte:</strong> OpenStreetMap Karte.</span></label>
+    <label class="opt"><input type="checkbox" id="cc-ext"><span><strong>Externe Inhalte:</strong> Google Maps Karte.</span></label>
     <div class="cc-actions"><button type="button" class="btn" id="cc-save">Auswahl speichern</button></div>
   </details>
 </div>
+<script src="workshops.js"></script>
 <script>
 (function(){
   var KEY='klecksx-consent',MAXAGE=365*24*3600*1000;
@@ -262,8 +272,8 @@ main{padding:2.5rem 1.25rem}
   var mapBox=document.getElementById('map');
   function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&Date.now()-v.ts<MAXAGE)return v}catch(e){}return null}
   function save(x){try{localStorage.setItem(KEY,JSON.stringify({external:!!x,ts:Date.now()}))}catch(e){}}
-  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Königsdorfer Str. 35, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.openstreetmap.org/export/embed.html?bbox=11.423%2C47.909%2C11.425%2C47.911&layer=mapnik&marker=47.910101%2C11.424097';mapBox.appendChild(f)}
-  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von OpenStreetMap geladen. Dabei wird deine IP Adresse übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.openstreetmap.org/?mlat=47.910101&mlon=11.424097#map=18/47.910101/11.424097">Auf openstreetmap.org öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
+  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Königsdorfer Str. 35, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?q=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen&output=embed';mapBox.appendChild(f)}
+  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von Google Maps geladen. Dabei werden Daten wie deine IP Adresse an Google übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.google.com/maps/search/?api=1&query=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen">Auf Google Maps öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
   function choose(x){save(x);ext.checked=!!x;banner.hidden=true;if(x){loadMap()}else if(!mapBox.querySelector('iframe')){mapPlaceholder()}}
   function openBanner(){var v=read();ext.checked=!!(v&&v.external);banner.hidden=false;document.getElementById('cc-title').focus()}
   document.getElementById('cc-all').addEventListener('click',function(){choose(true)});
@@ -297,45 +307,89 @@ main{padding:2.5rem 1.25rem}
   function pad(n){return n<10?'0'+n:''+n}
   function msg(t){list.textContent='';list.appendChild(el('p',null,t))}
   function row(ul,label,val){var li=el('li');li.appendChild(el('span',null,label));li.appendChild(el('strong',null,val));ul.appendChild(li)}
+  function badge(w){
+    var b=el('div','ws-date');
+    if(w.date){
+      var dt=new Date(w.date+'T12:00:00');
+      b.appendChild(el('span','d',String(dt.getDate())));
+      b.appendChild(el('span','m',dt.toLocaleDateString('de-DE',{month:'long',year:'numeric'})));
+      b.appendChild(el('span','t',dt.toLocaleDateString('de-DE',{weekday:'long'})+', '+tstr(w)));
+    }else{
+      b.appendChild(el('span','d','?'));
+      b.appendChild(el('span','m','Termin folgt'));
+      b.appendChild(el('span','t',tstr(w)));
+    }
+    return b;
+  }
   function card(w){
-    var c=el('article','ws'),i,ul;
-    c.appendChild(el('h3',null,w.title));
-    c.appendChild(el('p',null,w.date?dstr(w)+', '+tstr(w):tstr(w)+'. '+dstr(w)));
-    if(w.duration)c.appendChild(el('p',null,'Dauer: '+w.duration));
-    if(w.minAge)c.appendChild(el('p',null,w.maxAge?'Für '+w.minAge+' bis '+w.maxAge+' Jahre':'Ab '+w.minAge+' Jahren'));
-    if(w.description)c.appendChild(el('p',null,w.description));
-    if(w.note)c.appendChild(el('p',null,w.note));
-    c.appendChild(el('p',null,w.free==null?'Gruppengröße: '+(w.minParticipants?w.minParticipants+' bis ':'bis ')+w.capacity+' Teilnehmende':(w.free>0?'Noch '+w.free+' von '+w.capacity+' Plätzen frei':'Ausgebucht')));
-    ul=el('ul','prices');
+    var c=el('article','ws');
+    c.appendChild(badge(w));
+    var main=el('div','ws-main');
+    main.appendChild(el('h3',null,w.title));
+    if(w.duration)main.appendChild(el('p',null,'Dauer: '+w.duration));
+    if(w.minAge)main.appendChild(el('p',null,w.maxAge?'Für '+w.minAge+' bis '+w.maxAge+' Jahre':'Ab '+w.minAge+' Jahren'));
+    if(w.description)main.appendChild(el('p',null,w.description));
+    if(w.note)main.appendChild(el('p',null,w.note));
+    main.appendChild(el('p',null,w.free==null?'Gruppengröße: '+(w.minParticipants?w.minParticipants+' bis ':'bis ')+w.capacity+' Teilnehmende':(w.free>0?'Noch '+w.free+' von '+w.capacity+' Plätzen frei':'Ausgebucht')));
+    if(w.dateNote)main.appendChild(el('p','note',w.dateNote));
+    if(w.priceNote)main.appendChild(el('p',null,w.priceNote));
+    if(w.extra)main.appendChild(el('p',null,w.extra));
+    if(w.material)main.appendChild(el('p',null,'Dazu kommen '+eur(w.material)+' Material, davon ausgenommen vom Rabatt.'));
+    c.appendChild(main);
+    var side=el('div','ws-side');
+    var ul=el('ul','prices');
     row(ul,'Normalpreis',eur(w.price));
     row(ul,'Klecks Mitglied (−'+cfg.klecks+' %)',eur(price(w,'klecks')));
     row(ul,'KlecksX Mitglied (−'+cfg.klecksx+' %)',eur(price(w,'klecksx')));
     if(w.companion)row(ul,w.companion.label,eur(w.companion.price));
-    c.appendChild(ul);
-    if(w.priceNote)c.appendChild(el('p',null,w.priceNote));
-    if(w.extra)c.appendChild(el('p',null,w.extra));
-    if(w.material)c.appendChild(el('p',null,'Dazu kommen '+eur(w.material)+' Material, davon ausgenommen vom Rabatt.'));
-    if(w.program&&w.program.length){
-      var det=el('details');det.appendChild(el('summary',null,'Ablauf anzeigen'));
-      for(i=0;i<w.program.length;i++){
-        det.appendChild(el('h4',null,w.program[i].title));
-        var u=el('ul'),it=w.program[i].items;
-        for(var j=0;j<it.length;j++)u.appendChild(el('li',null,it[j]));
-        det.appendChild(u);
-      }
-      c.appendChild(det);
-    }
+    side.appendChild(ul);
     var open=w.free==null||w.free>0;
     var b=el('button','btn',open?'Anmelden':'Ausgebucht');b.type='button';
     if(open){b.addEventListener('click',function(){openDlg(w)})}else{b.disabled=true}
-    c.appendChild(b);return c;
+    side.appendChild(b);
+    c.appendChild(side);
+    return c;
   }
   function mem(){return form.querySelector('input[name=ws-mem]:checked').value}
   function compOn(){return !!(cur&&cur.companion&&$('ws-comp-on').checked)}
-  function total(t){return price(cur,t)+(compOn()?cur.companion.price:0)}
-  function upd(){if(!cur)return;$('ws-price').textContent=eur(total(mem()))+(cur.material?' plus '+eur(cur.material)+' Material':'');$('ws-comp-box').hidden=!compOn();$('ws-comp-name').required=compOn()}
+  function parts(){return $('ws-parts').querySelectorAll('.part')}
+  function partCount(){return parts().length}
+  function ageOf(p){
+    var v=p.querySelector('input[type=date]').value;
+    if(!v)return null;
+    var b=new Date(v+'T12:00:00'),ref=cur&&cur.date?new Date(cur.date+'T12:00:00'):new Date();
+    var a=ref.getFullYear()-b.getFullYear(),m=ref.getMonth()-b.getMonth();
+    if(m<0||(m===0&&ref.getDate()<b.getDate()))a--;
+    return a;
+  }
+  function total(t){return price(cur,t)*partCount()+(compOn()?cur.companion.price:0)}
+  function upd(){
+    if(!cur)return;
+    $('ws-price').textContent=eur(total(mem()))+(cur.material?' plus '+eur(cur.material)+' Material':'')+(partCount()>1?' ('+partCount()+' Personen)':'');
+    $('ws-comp-box').hidden=!compOn();$('ws-comp-name').required=compOn();
+    $('ws-add').disabled=cur.capacity&&partCount()>=cur.capacity;
+  }
+  function addPart(n){
+    var p=el('div','part'),id1='ws-p'+n+'-name',id2='ws-p'+n+'-bday';
+    p.appendChild(el('p','pt','Teilnehmende Person'+(n>1?' '+n:'')));
+    var l1=el('label');l1.htmlFor=id1;l1.textContent='Name';p.appendChild(l1);
+    var i1=document.createElement('input');i1.type='text';i1.id=id1;i1.required=true;i1.autocomplete='name';p.appendChild(i1);
+    var l2=el('label');l2.htmlFor=id2;l2.textContent='Geburtsdatum';p.appendChild(l2);
+    var i2=document.createElement('input');i2.type='date';i2.id=id2;i2.required=true;i2.autocomplete='bday';
+    i2.addEventListener('change',ageNote.bind(null,p));p.appendChild(i2);
+    p.appendChild(el('p',null,' ')).className='age';
+    $('ws-parts').appendChild(p);
+  }
+  function ageNote(p){
+    var a=ageOf(p),n=p.querySelector('.age');
+    if(a==null){n.textContent=' ';return}
+    var t='Alter beim Workshop: '+a+' Jahre';
+    if(cur&&cur.minAge&&(a<cur.minAge||(cur.maxAge&&a>cur.maxAge)))t+=' – dieser Workshop ist für '+cur.minAge+(cur.maxAge?' bis '+cur.maxAge:'')+ ' Jahre.';
+    n.textContent=t;
+  }
   function openDlg(w){
     cur=w;form.reset();$('ws-fallback').hidden=true;
+    $('ws-parts').textContent='';addPart(1);
     $('ws-title').textContent='Anmeldung: '+w.title;
     $('ws-sub').textContent=w.date?dstr(w)+', '+tstr(w):tstr(w)+'. '+dstr(w);
     $('ws-note').textContent='Die Mitgliedschaft wird beim Workshop geprüft.'+(w.date?'':' Das genaue Datum bekommst du per Mail.');
@@ -346,6 +400,7 @@ main{padding:2.5rem 1.25rem}
     upd();dlg.showModal();
   }
   $('ws-comp-on').addEventListener('change',upd);
+  $('ws-add').addEventListener('click',function(){addPart(partCount()+1);upd()});
   var radios=form.querySelectorAll('input[name=ws-mem]');
   for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',upd);
   $('ws-cancel').addEventListener('click',function(){dlg.close()});
@@ -355,8 +410,13 @@ main{padding:2.5rem 1.25rem}
     var t=mem(),names={none:'Keine Mitgliedschaft',klecks:'Klecks Mitglied',klecksx:'KlecksX Mitglied'};
     var subject='Anmeldung: '+cur.title+(cur.date?', '+dstr(cur):'');
     var lines=['Hallo KlecksX Team,','','ich möchte mich für folgenden Workshop anmelden:','',
-      'Workshop: '+cur.title,'Termin: '+(cur.date?dstr(cur)+', '+tstr(cur):tstr(cur)+' ('+dstr(cur)+')'),'Name: '+$('ws-name').value.trim(),'Alter: '+$('ws-age').value,
-      'Mitgliedschaft: '+names[t]];
+      'Workshop: '+cur.title,'Termin: '+(cur.date?dstr(cur)+', '+tstr(cur):tstr(cur)+' ('+dstr(cur)+')')];
+    var ps=parts();
+    for(var k=0;k<ps.length;k++){
+      var p=ps[k],a=ageOf(p);
+      lines.push('Teilnehmende Person'+(ps.length>1?' '+(k+1):'')+': '+p.querySelector('input[type=text]').value.trim()+' (Geburtsdatum: '+p.querySelector('input[type=date]').value+(a!=null?', Alter beim Workshop: '+a+' Jahre':'')+')');
+    }
+    lines.push('Mitgliedschaft: '+names[t]);
     if(compOn())lines.push('Begleitperson: '+$('ws-comp-name').value.trim()+' ('+eur(cur.companion.price)+')');
     lines.push('Preis gesamt: '+eur(total(t))+(cur.material?' plus '+eur(cur.material)+' Material':''));
     if($('ws-phone').value.trim())lines.push('Telefon: '+$('ws-phone').value.trim());
@@ -368,13 +428,12 @@ main{padding:2.5rem 1.25rem}
     $('ws-fallback').hidden=false;
     window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
-  fetch('workshops.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+  var d=WS_DATA;
     if(d.discounts){cfg.klecks=+d.discounts.klecks||0;cfg.klecksx=+d.discounts.klecksx||0}
     var n=new Date(),today=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
     var ws=(d.workshops||[]).filter(function(w){return !w.date||w.date>=today}).sort(function(a,b){return ((a.date||'9999')+a.start)<((b.date||'9999')+b.start)?-1:1});
     if(!ws.length){msg('Gerade sind keine Workshops geplant. Neue Termine kündigen wir auf Instagram an.');return}
     list.textContent='';for(var i=0;i<ws.length;i++)list.appendChild(card(ws[i]));
-  }).catch(function(){msg('Die Workshops konnten nicht geladen werden. Schreib uns einfach eine Mail oder komm am Samstag vorbei.')});
 })();
 </script>
 </body>

@@ -174,7 +174,7 @@ main{padding:2.5rem 1.25rem}
 </footer>
 <div id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" aria-describedby="cc-text" hidden>
   <h2 id="cc-title" tabindex="-1">Cookies und externe Inhalte</h2>
-  <p id="cc-text">Wir setzen keine Tracking oder Werbe Cookies ein. Mit deiner Zustimmung laden wir aber die Karte von OpenStreetMap nach. Dabei wird deine IP Adresse an OpenStreetMap übertragen. Zur <a href="https://phantas.de/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
+  <p id="cc-text">Wir setzen keine Tracking oder Werbe Cookies ein. Mit deiner Zustimmung laden wir aber die Karte von Google Maps nach. Dabei werden Daten wie deine IP Adresse an Google übertragen. Zur <a href="https://phantas.de/datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
   <div class="cc-actions">
     <button type="button" class="btn alt" id="cc-necessary">Nur notwendige</button>
     <button type="button" class="btn" id="cc-all">Alle akzeptieren</button>
@@ -182,7 +182,7 @@ main{padding:2.5rem 1.25rem}
   <details>
     <summary>Einstellungen anpassen</summary>
     <label class="opt"><input type="checkbox" checked disabled><span><strong>Notwendig:</strong> speichert nur deine Cookie Auswahl in diesem Browser. Immer aktiv.</span></label>
-    <label class="opt"><input type="checkbox" id="cc-ext"><span><strong>Externe Inhalte:</strong> OpenStreetMap Karte.</span></label>
+    <label class="opt"><input type="checkbox" id="cc-ext"><span><strong>Externe Inhalte:</strong> Google Maps Karte.</span></label>
     <div class="cc-actions"><button type="button" class="btn" id="cc-save">Auswahl speichern</button></div>
   </details>
 </div>
@@ -193,8 +193,8 @@ main{padding:2.5rem 1.25rem}
   var mapBox=document.getElementById('map');
   function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&Date.now()-v.ts<MAXAGE)return v}catch(e){}return null}
   function save(x){try{localStorage.setItem(KEY,JSON.stringify({external:!!x,ts:Date.now()}))}catch(e){}}
-  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Königsdorfer Str. 35, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.openstreetmap.org/export/embed.html?bbox=11.423%2C47.909%2C11.425%2C47.911&layer=mapnik&marker=47.910101%2C11.424097';mapBox.appendChild(f)}
-  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von OpenStreetMap geladen. Dabei wird deine IP Adresse übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.openstreetmap.org/?mlat=47.910101&mlon=11.424097#map=18/47.910101/11.424097">Auf openstreetmap.org öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
+  function loadMap(){mapBox.innerHTML='';var f=document.createElement('iframe');f.title='Karte: KlecksX, Königsdorfer Str. 35, Wolfratshausen';f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?q=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen&output=embed';mapBox.appendChild(f)}
+  function mapPlaceholder(){mapBox.innerHTML='<div class="map-ph"><p>Die Karte wird von Google Maps geladen. Dabei werden Daten wie deine IP Adresse an Google übertragen.</p><button type="button" class="btn" id="map-load">Karte laden</button><a href="https://www.google.com/maps/search/?api=1&query=K%C3%B6nigsdorfer+Str.+35%2C+82515+Wolfratshausen">Auf Google Maps öffnen</a></div>';document.getElementById('map-load').addEventListener('click',loadMap)}
   function choose(x){save(x);ext.checked=!!x;banner.hidden=true;if(x){loadMap()}else if(!mapBox.querySelector('iframe')){mapPlaceholder()}}
   function openBanner(){var v=read();ext.checked=!!(v&&v.external);banner.hidden=false;document.getElementById('cc-title').focus()}
   document.getElementById('cc-all').addEventListener('click',function(){choose(true)});
