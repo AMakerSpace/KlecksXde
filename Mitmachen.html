@@ -46,6 +46,8 @@ header{border-bottom:var(--b);background:var(--paper);position:sticky;top:0;z-in
 .hero-card h1 img{height:clamp(56px,11vw,96px);width:auto}
 .hero-card p{margin:.9rem auto 0;font-size:1.2rem}
 .nav-links{display:flex;align-items:center;gap:1.25rem}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;background:var(--paper);border:var(--b);cursor:pointer;padding:.7rem}
+.burger span{display:block;width:100%;height:3px;background:var(--ink)}
 .ext{display:inline-flex;align-items:center;gap:.25rem;min-height:44px;font-family:var(--font-head);font-size:1.4rem;color:var(--ink);text-decoration:none}
 .ext:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .ext svg{width:.9em;height:.9em;flex:none}
@@ -57,7 +59,7 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:3.5rem 1.5rem}
 .grid .card{margin-bottom:0}
 .card.grey{background:var(--grey)}
 h1{font-family:'Silkscreen',var(--font-head);}
-h2{font-family:'Silkscreen',var(--font-head);font-weight:400;font-size:clamp(2.2rem,4vw,2.8rem);line-height:1.15;margin-bottom:.8rem}
+h2{font-family:'Silkscreen',var(--font-head);font-weight:400;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;margin-bottom:.8rem;overflow-wrap:anywhere}}
 p{max-width:65ch;margin-bottom:.8rem}
 p:last-child{margin-bottom:0}
 .time{font-family:var(--font-head);font-size:2.1rem;line-height:1.2}
@@ -105,7 +107,7 @@ footer :focus-visible{outline-color:var(--paper)}
 .prices li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:2px solid var(--ink);font-size:1rem}
 .prices strong{white-space:nowrap}
 #wsdlg{width:min(94%,580px);max-height:92vh;overflow:auto;text-align:left}
-#wsdlg h2{font-size:2.2rem}
+#wsdlg h2{font-size:1.6rem;overflow-wrap:anywhere}
 #wsdlg label,#wsdlg legend{display:block;font-weight:600;margin:.9rem 0 .25rem}
 #wsdlg input[type=text],#wsdlg input[type=number],#wsdlg input[type=tel],#wsdlg input[type=date],#wsdlg textarea{width:100%;font:inherit;padding:.5rem .7rem;min-height:44px;border:var(--b);background:var(--paper);color:var(--ink)}
 #wsdlg fieldset{border:0;margin-top:.5rem}
@@ -120,7 +122,7 @@ footer :focus-visible{outline-color:var(--paper)}
 #ws-fallback textarea{min-height:160px}
 dialog{margin:auto;width:min(92%,480px);background:var(--paper);color:var(--ink);border:var(--b);box-shadow:var(--shadow);padding:1.75rem;text-align:center}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h2{font-size:2.2rem}
+dialog h2{font-size:1.6rem;overflow-wrap:anywhere}
 dialog p{margin:0 auto 1.25rem}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 #cc{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:100;max-width:760px;margin:0 auto;background:var(--paper);border:var(--b);box-shadow:var(--shadow);padding:1.25rem 1.5rem;max-height:calc(100vh - 2rem);overflow:auto}
@@ -136,7 +138,9 @@ dialog p{margin:0 auto 1.25rem}
 @media (max-width:768px){
 body{font-size:1.05rem}
 .bar{padding:.6rem 1rem;gap:.75rem}
-.nav-links{gap:.75rem}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:var(--b);flex-direction:column;align-items:flex-start;padding:1rem 1.25rem;gap:.9rem}
+.nav-links.open{display:flex}
+.burger{display:flex}
 .hero{grid-template-columns:1fr;min-height:calc(100svh - 71px)}
 .hero>img{min-height:0}
 .hero>img+img{display:none}
@@ -152,7 +156,8 @@ main{padding:2.5rem 1.25rem}
 <header>
   <div class="bar">
     <a class="brand" href="index.html" aria-label="KlecksX Startseite"><img src="Logo.png" alt="KlecksX"></a>
-    <nav class="nav-links" aria-label="Hauptnavigation">
+    <button type="button" class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav" aria-label="Hauptnavigation">
       <a class="ext" href="https://cloud.klecksx.de" target="_blank" rel="noopener"><span class="t">Cloud</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr"> (öffnet in neuem Tab)</span></a>
       <a class="btn alt" href="index.html">Startseite</a>
     </nav>
@@ -283,6 +288,18 @@ main{padding:2.5rem 1.25rem}
   document.getElementById('cc-open').addEventListener('click',openBanner);
   var v=read();
   if(v&&v.external){loadMap()}else{mapPlaceholder();if(!v)banner.hidden=false}
+})();
+
+(function(){
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  if(!b||!n)return;
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+  n.addEventListener('click',function(e){
+    if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}
+  });
 })();
 
 (function(){var a=document.querySelectorAll('.mail-link');for(var i=0;i<a.length;i++){a[i].href='mailto:'+'kontakt'+'@'+'klecksx.de'}})();
