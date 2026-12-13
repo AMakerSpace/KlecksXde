@@ -22,7 +22,7 @@ var WS_DATA={
    "capacity": 8,
    "material": 0,
    "date": "2027-01-04",
-   "ferienpass": true,
+   "ferienpass": false,
    "bookingUrl": "https://www.unser-ferienprogramm.de/isar-loisachtaler/",
    "skip": [
     "2027-01-06"
