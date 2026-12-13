@@ -98,6 +98,16 @@ footer :focus-visible{outline-color:var(--paper)}
 .ws .btn{margin-top:auto;align-self:flex-start}
 .ws .btn[disabled]{background:var(--grey);color:#555;border-color:#555;box-shadow:none;cursor:not-allowed}
 @media (max-width:860px){.ws{flex-direction:column}.ws-date{width:100%}.ws-side{width:100%}}
+@media (max-width:768px){
+#wsdlg{width:100%;max-width:100%;height:100%;max-height:100%;border:0;box-shadow:none;padding:1.25rem 1rem}
+#wsdlg h2{font-size:1.35rem}
+#wsdlg label,#wsdlg legend{margin:.7rem 0 .2rem}
+#wsdlg .part{padding:.6rem .75rem}
+#wsdlg .sum{font-size:1rem;padding:.6rem .75rem}
+#wsdlg .dlg-actions{flex-direction:column}
+#wsdlg .dlg-actions .btn{flex:1 1 100%}
+#ws-fallback textarea{min-height:110px}
+}
 #ws-parts .part{border:2px solid var(--ink);padding:.75rem 1rem .25rem;margin:.5rem 0}
 #ws-parts .part legend,#ws-parts .part .pt{font-weight:600}
 #ws-add{margin-top:.5rem}
@@ -118,7 +128,9 @@ footer :focus-visible{outline-color:var(--paper)}
 .ws details ul{margin:0 0 .5rem 1.2rem;font-size:.95rem}
 #ws-fallback{margin-top:1rem;border-top:2px solid var(--ink);padding-top:.8rem}
 #ws-fallback textarea{min-height:160px}
-dialog{margin:auto;width:min(92%,480px);background:var(--paper);color:var(--ink);border:var(--b);box-shadow:var(--shadow);padding:1.75rem;text-align:center}
+dialog{position:relative;margin:auto;width:min(92%,480px);background:var(--paper);color:var(--ink);border:var(--b);box-shadow:var(--shadow);padding:1.75rem;text-align:center}
+.dlg-x{position:absolute;top:.75rem;right:.75rem;width:44px;height:44px;font-family:var(--font-head);font-size:1.6rem;line-height:1;color:var(--ink);background:var(--paper);border:var(--b);cursor:pointer}
+.dlg-x:hover{background:var(--grey)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{font-size:1.6rem;overflow-wrap:anywhere}
 dialog p{margin:0 auto 1.25rem}
@@ -204,6 +216,7 @@ main{padding:2.5rem 1.25rem}
       </address>
     </section>
 <dialog id="wsdlg" aria-labelledby="ws-title">
+  <button type="button" class="dlg-x" id="ws-close" aria-label="Abbrechen und schließen">X</button>
   <h2 id="ws-title">Anmeldung</h2>
   <p id="ws-sub"></p>
   <form id="ws-form">
@@ -467,6 +480,7 @@ main{padding:2.5rem 1.25rem}
   var radios=form.querySelectorAll('input[name=ws-mem]');
   for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',upd);
   $('ws-cancel').addEventListener('click',function(){dlg.close()});
+  $('ws-close').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   form.addEventListener('submit',function(e){
     e.preventDefault();
