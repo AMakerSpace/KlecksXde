@@ -121,6 +121,10 @@ footer :focus-visible{outline-color:var(--paper)}
 #wsdlg fieldset{border:0;margin-top:.5rem}
 #wsdlg .rad{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.35rem 0}
 #wsdlg .rad input{width:24px;height:24px;accent-color:#000;flex:none;margin-top:.1rem}
+#ws-agb-row{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:1rem 0 0}
+.linklike{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+#agbdlg{text-align:left}
+#agbdlg p{max-width:100%;font-size:1rem}
 .sum{border:var(--b);background:var(--grey);padding:.7rem 1rem;margin:1rem 0;font-size:1.1rem}
 .ws details{border-top:2px solid var(--ink);padding-top:.3rem}
 .ws summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -234,6 +238,10 @@ main{padding:2.5rem 1.25rem}
     <textarea id="ws-msg" rows="3"></textarea>
     <p class="sum">Dein Preis: <strong id="ws-price"></strong><br><small id="ws-note">Die Mitgliedschaft wird beim Workshop geprüft.</small></p>
     <p><small>Es wird nichts auf dieser Seite gespeichert. Dein Mailprogramm öffnet sich mit fertigem Text, du schickst die Mail selbst ab.</small></p>
+    <label class="rad" for="ws-agb">
+      <input type="checkbox" id="ws-agb" required>
+      <span>Ich stimme unseren <button type="button" class="linklike" id="ws-agb-open">Bedingungen</button> zu.</span>
+    </label>
     <div class="dlg-actions">
       <button type="button" class="btn alt" id="ws-cancel">Abbrechen</button>
       <button type="submit" class="btn">Mail vorbereiten</button>
@@ -243,6 +251,17 @@ main{padding:2.5rem 1.25rem}
     <p>Hat sich nichts geöffnet? Kopiere diesen Text und schick ihn an <strong id="ws-addr"></strong>.</p>
     <label for="ws-text">Mailtext</label>
     <textarea id="ws-text" readonly></textarea>
+  </div>
+</dialog>
+<dialog id="agbdlg" aria-labelledby="agb-title">
+  <button type="button" class="dlg-x" id="agb-close" aria-label="Schließen">X</button>
+  <h2 id="agb-title">Bedingungen</h2>
+  <p>Deine persönlichen Daten (Name, Geburtsdatum, Telefonnummer und deine Nachricht) verwenden wir ausschließlich zur Organisation der Workshops: zur Anmeldung, für Rückfragen und für die Abrechnung. Bei mehrtägigen Workshops kann für die Dauer des Workshops ein Gast-Konto in unserer Cloud (cloud.klecksx.de) angelegt werden. Wir geben deine Daten nicht an Dritte weiter.</p>
+  <p>Nach dem Workshopende löschen wir ein angelegtes Gast-Konto. Die Anmeldung läuft über dein eigenes Mailprogramm: Auf dieser Seite werden deine Angaben nicht gespeichert.</p>
+  <p>Du kannst der Verwendung deiner Daten jederzeit widersprechen, z.&nbsp;B. per Mail an <strong class="mail-link" href="#kontakt">kontakt&#64;klecksx.de</strong>.</p>
+  <p>Weitere Informationen: <a href="https://phantas.de/datenschutzerklaerung/">Datenschutzerklärung</a> · <a href="https://phantas.de/impressum">Impressum</a></p>
+  <div class="dlg-actions">
+    <button type="button" class="btn" id="agb-ok">Verstanden</button>
   </div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dlg-title">
@@ -477,6 +496,13 @@ main{padding:2.5rem 1.25rem}
     upd();dlg.showModal();
   }
   $('ws-add').addEventListener('click',function(){addPart(partCount()+1);upd()});
+  var agb=document.getElementById('ws-agb'),submit=form.querySelector('button[type=submit]');
+  function updAgb(){submit.disabled=!agb.checked}
+  agb.addEventListener('change',updAgb);updAgb();
+  var adlg=document.getElementById('agbdlg');
+  document.getElementById('ws-agb-open').addEventListener('click',function(){adlg.showModal()});
+  document.getElementById('agb-close').addEventListener('click',function(){adlg.close()});
+  document.getElementById('agb-ok').addEventListener('click',function(){adlg.close()});
   var radios=form.querySelectorAll('input[name=ws-mem]');
   for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',upd);
   $('ws-cancel').addEventListener('click',function(){dlg.close()});
