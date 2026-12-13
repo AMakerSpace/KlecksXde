@@ -37,8 +37,14 @@ header{border-bottom:var(--b);background:var(--paper);position:sticky;top:0;z-in
 
 
 
-.hero{position:relative;border-bottom:var(--b);min-height:440px;display:grid;grid-template-columns:1fr 1fr;background:var(--grey)}
-.hero>img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.hero{position:relative;border-bottom:var(--b);min-height:calc(100vh - 83px);min-height:calc(100svh - 83px);display:grid;grid-template-columns:1fr;background:var(--grey)}
+.hero-slider{position:relative;overflow:hidden;cursor:pointer}
+.hero-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero-slider img.on{opacity:1}
+.hero-nav{position:absolute;bottom:1rem;z-index:5;width:48px;height:48px;font-size:2rem;line-height:1;color:var(--ink);background:var(--paper);border:var(--b);cursor:pointer}
+.hero-nav.prev{right:4rem}
+.hero-nav.next{right:1rem}
+.hero-nav:hover{background:var(--grey)}
 .hero-card{position:absolute;inset:0;margin:auto;width:min(92%,520px);height:fit-content;background:var(--paper);color:var(--ink);border:var(--b);box-shadow:var(--shadow);padding:1.75rem 2rem;text-align:center}
 .hero-card h1{font-size:clamp(2.6rem,6vw,3.8rem);line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:.6rem}
 .hero-card h1 img{height:clamp(56px,11vw,96px);width:auto}
@@ -156,8 +162,9 @@ body{font-size:1.05rem}
 .nav-links.open{display:flex}
 .burger{display:flex}
 .hero{grid-template-columns:1fr;min-height:calc(100svh - 71px)}
-.hero>img{min-height:0}
-.hero>img+img{display:none}
+.hero-nav{width:40px;height:40px;font-size:1.6rem}
+.hero-nav.prev{right:3.2rem}
+.hero-nav.next{right:.8rem}
 .brand img{max-height:44px;max-width:44vw}
 main{padding:2.5rem 1.25rem}
 .map{height:320px}
@@ -178,8 +185,13 @@ main{padding:2.5rem 1.25rem}
   </div>
 </header>
 <section class="hero" aria-labelledby="h1">
-  <img src="ai.jpg" alt="">
-  <img src="v3sekbw8y2.png" alt="">
+  <div class="hero-slider">
+    <img src="annofabikili.jpg" alt="">
+    <img src="ai.jpg" alt="">
+    <img src="v3sekbw8y2.png" alt="">
+  </div>
+  <button type="button" class="hero-nav prev" aria-label="Vorheriges Bild">&#8249;</button>
+  <button type="button" class="hero-nav next" aria-label="Nächstes Bild">&#8250;</button>
   <div class="hero-card">
     <h1 id="h1">Mitmachen bei <img src="Logo.png" alt="KlecksX"></h1>
     <p>Werde Teil der Erfinderwerkstatt.</p>
@@ -318,6 +330,37 @@ main{padding:2.5rem 1.25rem}
   document.getElementById('cc-open').addEventListener('click',openBanner);
   var v=read();
   if(v&&v.external){loadMap()}else{mapPlaceholder();if(!v)banner.hidden=false}
+})();
+
+(function(){
+  var slider=document.querySelector('.hero-slider');
+  if(!slider)return;
+  var imgs=slider.querySelectorAll('img');
+  if(!imgs.length)return;
+  imgs[0].classList.add('on');
+  if(imgs.length<2)return;
+  var i=0,auto=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    n=(n+imgs.length)%imgs.length;
+    if(n===i)return;
+    var cur=imgs[i],nxt=imgs[n];
+    nxt.style.zIndex=2;             // neues Bild erscheint über dem alten
+    nxt.classList.add('on');
+    i=n;
+    setTimeout(function(){          // altes Bild erst danach ausblenden
+      cur.classList.remove('on');
+      cur.style.zIndex='';
+      for(var k=0;k<imgs.length;k++){if(k!==n)imgs[k].style.zIndex=''}
+    },900);
+  }
+  function next(){show(i+1)}
+  function prev(){show(i-1)}
+  function play(){if(!reduced){clearInterval(auto);auto=setInterval(next,5000)}}
+  document.querySelector('.hero-nav.next').addEventListener('click',function(e){e.stopPropagation();next();play()});
+  document.querySelector('.hero-nav.prev').addEventListener('click',function(e){e.stopPropagation();prev();play()});
+  slider.addEventListener('click',function(){next();play()});
+  play();
 })();
 
 (function(){

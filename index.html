@@ -37,10 +37,10 @@ header{border-bottom:var(--b);background:var(--paper);position:sticky;top:0;z-in
 
 
 
-.hero{position:relative;border-bottom:var(--b);min-height:calc(100vh - 83px);min-height:calc(100svh - 83px);display:grid;grid-template-columns:1fr 1fr;background:var(--grey)}
-.hero-side{position:relative;overflow:hidden;cursor:pointer}
-.hero-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-.hero-side img.on{opacity:1}
+.hero{position:relative;border-bottom:var(--b);min-height:calc(100vh - 83px);min-height:calc(100svh - 83px);display:grid;grid-template-columns:1fr;background:var(--grey)}
+.hero-slider{position:relative;overflow:hidden;cursor:pointer}
+.hero-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero-slider img.on{opacity:1}
 .hero-nav{position:absolute;bottom:1rem;z-index:5;width:48px;height:48px;font-size:2rem;line-height:1;color:var(--ink);background:var(--paper);border:var(--b);cursor:pointer}
 .hero-nav.prev{right:4rem}
 .hero-nav.next{right:1rem}
@@ -115,8 +115,6 @@ body{font-size:1.05rem}
 .hero-nav.prev{right:3.2rem}
 .hero-nav.next{right:.8rem}
 .hero{grid-template-columns:1fr;min-height:calc(100vh - 71px);min-height:calc(100svh - 71px)}
-.hero-side{min-height:0}
-.hero-side+.hero-side{display:none}
 .brand img{max-height:44px;max-width:44vw}
 .hero-card{padding:1.5rem 1.75rem}
 main{padding:2.5rem 1.25rem}
@@ -139,11 +137,10 @@ main{padding:2.5rem 1.25rem}
   </div>
 </header>
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-side">
+  <div class="hero-slider">
     <img src="annofabikili.jpg" alt="">
-  </div>
-  <div class="hero-side">
     <img src="ai.jpg" alt="">
+    <img src="v3sekbw8y2.png" alt="">
   </div>
   <button type="button" class="hero-nav prev" aria-label="Vorheriges Bild">&#8249;</button>
   <button type="button" class="hero-nav next" aria-label="Nächstes Bild">&#8250;</button>
@@ -248,37 +245,34 @@ main{padding:2.5rem 1.25rem}
 })();
 
 (function(){
-  var sides=document.querySelectorAll('.hero-side');
-  if(!sides.length)return;
-  var state=[];
-  for(var s2=0;s2<sides.length;s2++){
-    var imgs=sides[s2].querySelectorAll('img');
-    imgs[0].classList.add('on');
-    state.push({imgs:imgs,i:0});
-  }
-  function show(st,n){
-    var cur=st.imgs[st.i];
-    n=(n+st.imgs.length)%st.imgs.length;
-    var nxt=st.imgs[n];
-    if(nxt===cur)return;
+  var slider=document.querySelector('.hero-slider');
+  if(!slider)return;
+  var imgs=slider.querySelectorAll('img');
+  if(!imgs.length)return;
+  imgs[0].classList.add('on');
+  if(imgs.length<2)return;
+  var i=0,auto=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    n=(n+imgs.length)%imgs.length;
+    if(n===i)return;
+    var cur=imgs[i],nxt=imgs[n];
     nxt.style.zIndex=2;             // neues Bild erscheint über dem alten
     nxt.classList.add('on');
-    st.i=n;
+    i=n;
     setTimeout(function(){          // altes Bild erst danach ausblenden
       cur.classList.remove('on');
       cur.style.zIndex='';
-      for(var k=0;k<st.imgs.length;k++){if(k!==n)st.imgs[k].style.zIndex=''}
+      for(var k=0;k<imgs.length;k++){if(k!==n)imgs[k].style.zIndex=''}
     },900);
   }
-  function nextAll(){for(var k=0;k<state.length;k++)show(state[k],state[k].i+1)}
-  function prevAll(){for(var k=0;k<state.length;k++)show(state[k],state[k].i-1)}
-  for(var k=0;k<sides.length;k++){
-    sides[k].addEventListener('click',nextAll);
-  }
-  document.querySelector('.hero-nav.next').addEventListener('click',function(e){e.stopPropagation();nextAll()});
-  document.querySelector('.hero-nav.prev').addEventListener('click',function(e){e.stopPropagation();prevAll()});
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  setInterval(nextAll,5000);
+  function next(){show(i+1)}
+  function prev(){show(i-1)}
+  function play(){if(!reduced){clearInterval(auto);auto=setInterval(next,5000)}}
+  document.querySelector('.hero-nav.next').addEventListener('click',function(e){e.stopPropagation();next();play()});
+  document.querySelector('.hero-nav.prev').addEventListener('click',function(e){e.stopPropagation();prev();play()});
+  slider.addEventListener('click',function(){next();play()});
+  play();
 })();
 
 (function(){
